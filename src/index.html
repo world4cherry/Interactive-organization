@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>整理小屋 · 3D 手感试验台 M1.1</title>
+<style>/*CSS*/</style></head><body>
+<main id="desk">
+<canvas id="canvas" aria-label="3D 试验桌。直接拖动推移，长按拿起。"></canvas>
+<div id="overlay"><svg id="lines" width="100%" height="100%"></svg><i id="finger" hidden></i><i id="holding" hidden></i></div>
+<div id="quick"><button data-preset="A">A 轻快</button><button data-preset="B">B 沉稳</button><button id="again"><span data-icon="play"></span>回放</button></div>
+<header>
+<div class="brand"><div class="stamp" data-icon="paw"></div><div><small>整 理 小 屋　<span>M1.1</span></small><h1>手感试验台</h1></div></div>
+<div class="actions">
+<button id="undo" data-icon="undo" title="撤销整次操作" aria-label="撤销" disabled></button>
+<button id="reset" data-icon="reset" title="恢复当前桌面和参考线" aria-label="重置桌面"></button>
+<button id="mute" title="静音" aria-label="静音"></button>
+<button id="tune" data-icon="tune" title="显示或隐藏参数" aria-label="调节参数"></button>
+</div>
+</header>
+<div id="tools">
+<div class="seg" id="modes"><button data-mode="auto">自动</button><button data-mode="push">推移</button><button data-mode="lift">拿起</button></div>
+<div class="seg" id="views"><button id="angle" title="在整理、立体、欣赏和俯视之间切换"><span data-icon="camera"></span><b>69°</b></button><button id="ruler" title="拉出或编辑参考线"><span data-icon="lines"></span>参考线</button></div>
+</div>
+<div class="banner"><div id="feedback" role="status"></div><button id="swap" hidden>交换</button><button id="stop" hidden>停止回放</button></div>
+<nav id="scenes" aria-label="切换试验物品"></nav>
+<div id="error" hidden>请使用开启 WebGL 2 的浏览器打开试验台。</div>
+</main>
+<div id="scrim"></div>
+<aside id="settings">
+<div class="inner">
+<div class="panelhead"><span data-icon="tune"></span><h2>手感调节</h2><button id="defaults" title="恢复当前预设及操作、视角、声音默认值">恢复默认</button><button class="small" id="close" data-icon="close" aria-label="收起参数"></button></div>
+<div id="tabs" class="switch"><button data-tab="feelTab"><span data-icon="hand"></span>操作</button><button data-tab="viewTab"><span data-icon="camera"></span>视角</button><button data-tab="lineTab"><span data-icon="lines"></span>参考线</button><button data-tab="soundTab"><span data-icon="sound"></span>声音</button></div>
+<section id="feelTab" class="tab control">
+<div class="switch ab"><button data-preset="A"><b>A</b>轻快</button><button data-preset="B"><b>B</b>沉稳</button></div>
+<div class="pair pick"><select id="scheme" aria-label="操作方案"><option value="auto">自动 · 短拖推移，长按拿起</option><option value="assist">拿取优先 · 受阻停留转推</option><option value="push">手动 · 始终推移</option><option value="lift">手动 · 始终拿起</option></select></div>
+<div id="holdTime"></div>
+<div class="label split"><h3>摆放辅助</h3><button class="pill" id="align">对齐</button><button class="pill" id="even">等距</button></div>
+<div id="distance"></div>
+<div class="label split"><h3>材质与动作</h3><small id="edited"></small></div>
+<div id="feel"></div>
+</section>
+<section id="viewTab" class="tab control" hidden>
+<div class="label"><h3>摄像机位置</h3><button id="homeView" class="pill">恢复机位</button></div>
+<div class="cameras"></div><div id="cameraSliders"></div>
+<p class="tip">从不同角度检查杯底和书脊。右上角的相机按钮可快速切换四个机位。放大后若看不到边缘，可恢复机位。</p>
+</section>
+<section id="lineTab" class="tab control" hidden>
+<div class="label"><h3>手动参考线</h3><button id="editLines" class="pill">编辑</button></div>
+<p class="tip">拖动桌垫上的「＋」拉出新线，或用下面的按钮添加。抓住线头可以改位置。</p>
+<div class="pair"><button id="newY" class="solid">＋ 水平线</button><button id="newX" class="solid">＋ 垂直线</button></div>
+<div class="pair"><select id="sampleEdge" aria-label="取线位置"><option value="y1">下边缘</option><option value="y0">水平中心</option><option value="y-1">上边缘</option><option value="x-1">左边缘</option><option value="x0">垂直中心</option><option value="x1">右边缘</option></select><button class="solid" id="sample">从物件取线</button></div>
+<div id="lineList"></div><div class="label"><small id="lineCount"></small><button class="pill" id="clearLines">清空</button></div>
+<p class="tip">参考线仅在附近吸附，不会替你移动物件。锁定后仍可吸附，隐藏则暂停吸附。每张桌面独立保存。</p>
+</section>
+<section id="soundTab" class="tab control" hidden><div id="audition"></div><div id="loudness"></div></section>
+<section class="player">
+<div class="label"><h3>动作回放</h3><button class="pill" id="slow">0.5× 慢放</button></div>
+<div class="pair"><select aria-label="回放动作" id="which"><option value="recent">刚才的操作</option><option value="lift">拿起与叠放</option><option value="slow">缓推到边</option><option value="fast">快速碰撞</option><option value="place">拿起放下</option><option value="spacing">等距靠拢</option></select><button id="play"><span data-icon="play"></span>播放</button></div>
+<div class="meter" id="meter"><i></i></div>
+</section>
+<div class="files"><button id="import"><span data-icon="up"></span>导入</button><button id="export"><span data-icon="down"></span>导出参数</button><button id="log"><span data-icon="pulse"></span>记录</button></div>
+</div></aside>
+<input hidden id="file" type="file" accept="application/json,.json">
+<dialog id="journal"><div class="panelhead"><h2>试验记录</h2><button class="small" id="dismiss" data-icon="close" aria-label="关闭记录"></button></div>
+<p>导出保留参数、参考线、最近手势和接触事件。导入后可以按原轨迹重放。</p>
+<div id="rows"></div><button id="saveLog">下载试验记录</button></dialog>
+<script>/*JS*/</script>
+</body></html>

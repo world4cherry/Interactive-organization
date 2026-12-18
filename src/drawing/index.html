@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>午后画桌 · S2.1.1 偏心碰撞试验台</title>
+<style>/*CSS*/</style></head><body>
+<header>
+ <div class="logo" data-icon="pens"></div>
+ <h1>午后画桌</h1><span class="version">S2.1.1</span><span class="sub">偏心碰撞试验台</span>
+ <div class="spacer"></div>
+ <div id="sets" aria-label="彩铅数量">
+  <button data-set="impact">偏心</button>
+  <button data-set="single">单笔</button><button data-set="pair">双笔</button><button data-set="five">五笔</button>
+ </div>
+ <button id="help" data-icon="help" title="试验说明" aria-label="试验说明"></button>
+ <button id="sound" data-icon="volume" title="静音" aria-label="静音"></button>
+ <button id="panelToggle" data-icon="tune" aria-controls="panel" aria-expanded="true" title="调节参数"><span>参数</span></button>
+</header>
+<main>
+ <section class="play" aria-label="画桌">
+  <div id="viewport">
+   <canvas id="desk" aria-label="拖笔身平移，拖笔尖或橡皮端旋转，长按拿起"></canvas>
+   <svg id="traces" aria-hidden="true"></svg>
+   <div id="state" role="status"><i></i><strong>压纸中</strong><div id="swatches" aria-hidden="true"></div></div>
+   <div id="bench" hidden>
+    <button id="probe" title="从本起点向下推 110 格，重新开始本次试验"><svg width="15" height="15" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3 Q4 1 6 2 L16 8 Q17 9 16 10 L6 16 Q4 17 4 15Z"/></svg><span>等距试推</span></button>
+    <output id="result" aria-live="polite"></output>
+   </div>
+   <div class="angles" aria-label="相机俯角"><button data-angle="69" aria-pressed="true">69°</button><button data-angle="45">45°</button><button data-angle="90">俯视</button></div>
+   <div id="tray" hidden role="group" aria-label="暂存区，按颜色拾回"><strong>暂存 · 点笔拾回</strong><div id="returns"></div></div>
+   <div id="toast" hidden role="status"></div>
+   <div id="boot">正在铺开画纸…</div>
+   <div class="tools">
+    <div class="readings" aria-label="实时读数">
+     <strong id="mode">待操作</strong><span>朝向 <b id="angle">−14°</b></span>
+     <span title="所有笔中压入画纸的最大深度">压纸 <b id="overlap">0 格</b></span><span>阻力 <b id="pressure">0%</b></span>
+    </div>
+    <div class="undo">
+     <button id="undo" data-icon="undo" title="撤销上一步" aria-label="撤销上一步"></button>
+     <button id="reset" data-icon="reset" title="重摆当前场景" aria-label="重摆当前场景"></button>
+    </div>
+   </div>
+  </div>
+  <nav id="examples" aria-label="试摆起点"></nav>
+ </section>
+ <aside id="panel">
+  <div class="sectionTitle"><h2>手感参数</h2><label class="switch yaw">被动偏转<input id="passive" type="checkbox" checked></label><button id="defaults" data-icon="reset" title="恢复全部默认参数">复原</button></div>
+  <div id="tabs" aria-label="参数分组"></div><div id="controls"></div>
+  <p id="tip"></p>
+  <div class="bottom">
+   <label class="switch"><span>显示检测轮廓</span><input id="debug" type="checkbox"></label>
+   <div class="files"><button id="download" data-icon="down">导出</button><button id="upload" data-icon="up">导入</button></div>
+   <input type="file" id="import" accept=".json,application/json" hidden>
+  </div>
+ </aside>
+</main>
+<dialog id="guide">
+ <form method="dialog"><button data-icon="close" aria-label="关闭"></button></form>
+ <h2>试试从不同位置碰一碰</h2>
+ <p><b>偏心试验</b>　选择下方碰撞位置，拖红笔向下推黄笔。也可用「等距试推」从当前起点重来，自动推 110 格。琥珀色标记表示接触和来力方向，虚线是原来的朝向。</p>
+ <p><b>被动偏转</b>　关掉开关即可比较原来的推移。中心保护按半支笔的长度计算。多笔传递默认 0%，可到五笔「错位连推」调高再试。</p>
+ <p><b>推一推</b>　拖笔身贴上另一支笔，继续推就能带动它。往回拉，邻笔会留在原处。一次连推只需撤销一次。</p>
+ <p><b>转一转</b>　抓住橡皮或笔尖，向侧面划弧，另一端会成为支点。沿长轴拖动仍会平移。</p>
+ <p><b>拿起来</b>　按住不动，提起后可以跨过邻笔和卷笔刀。落点被占会退回原位。Esc 取消，Ctrl / ⌘ + Z 撤销。</p>
+ <p><b>试桌沿</b>　桌边没有挡板，笔端能伸出去。重心（笔身中点）过边就会滑落。长按拿着时可以移回来，松手才落下。点右上暂存区的彩铅拾回，或撤销整次动作。</p>
+ <p><b>看纸边</b>　左上角色点对应超过压纸容差的笔。读数取最深的一支，格是桌面的长度单位。所有笔都在桌上且压纸在容差内才通过检测，仍可继续改摆。</p>
+ <p><b>调连推</b>　附加阻力随带动支数增加，旋转推力设为零可试遇笔即停。法向传力越高，斜推时越容易沿接触面滑动。连推上限不含手中的笔。</p>
+ <p>切换笔数或起点会重摆，参数保留。导出记录参数、视角、静音与轮廓开关。试验不计时，不会自动结束。</p>
+</dialog>
+<script>/*JS*/</script></body></html>

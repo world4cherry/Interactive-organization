@@ -1,0 +1,11 @@
+Kenney · Holiday Kit · CC0 1.0
+https://kenney.nl/assets/holiday-kit
+https://creativecommons.org/publicdomain/zero/1.0/
+Model source mirror https://github.com/shorepine/kenney/tree/main/3d/holiday
+Original files used in src/snow/assets/
+reindeer.glb
+tree-snow-a.glb
+lantern.glb
+snowflake-a.glb
+Textures/colormap.png (stored as colormap.png)
+Local transformations are applied when the scene is built.

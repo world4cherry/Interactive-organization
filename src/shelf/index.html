@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>午后书架 · 推挤与插入 · 整理小屋</title>
+<style>/*CSS*/</style></head>
+<body data-phase="edit">
+<main id="playfield">
+<canvas id="canvas" aria-label="拖书推齐或连推。长按拿起，横移到书缝再向里推。抽出后可在架前暂放一本。"></canvas>
+<div id="shade"></div>
+<div class="head">
+ <button id="home" class="round" data-icon="home" title="回书房" aria-label="回书房"></button>
+ <aside>
+ <button id="hint" class="round lamp" data-icon="bulb" aria-label="轻轻提示" title="轻轻提示"></button>
+ <button id="mute" class="round" title="静音" aria-label="静音"></button>
+ <button id="settings" class="round" data-icon="tune" aria-label="设置" title="设置"></button>
+ </aside>
+</div>
+<section id="caption" hidden>
+ <small id="overline"></small>
+ <h1 id="title"></h1>
+</section>
+<div class="foot">
+ <div class="row">
+ <div id="edits" class="group">
+   <button id="undo" data-icon="back" title="撤销" aria-label="撤销" disabled></button>
+   <span></span>
+   <button id="reset" data-icon="reset" title="重新整理" aria-label="重新整理"></button>
+ </div>
+ <div class="row" id="actions">
+  <button id="watch" class="pale" hidden><i data-icon="glint"></i>欣赏</button>
+  <button id="skip" class="pale" hidden>跳过<i data-icon="skip"></i></button>
+  <button id="replay" class="pale" hidden><i data-icon="replay"></i>重播</button>
+  <button id="again" class="pale" hidden><i data-icon="hand"></i>再摆摆</button>
+  <button id="save" class="primary" hidden><i data-icon="check"></i>收好</button>
+  <button id="open" class="primary" hidden><i data-icon="book"></i><span>整理书架</span></button>
+ </div>
+ </div>
+ <div id="progress" hidden><span></span></div>
+</div>
+<div id="error" hidden role="alert">暂时无法打开书架，请使用已开启 WebGL 2 的浏览器。</div>
+</main>
+<section id="leanPanel" hidden aria-labelledby="leanTitle">
+ <div class="leanHead"><h2 id="leanTitle">自然倾斜</h2>
+  <label class="leanSwitch"><input type="checkbox" id="leanEnabled" aria-label="启用自然倾斜"><span></span></label>
+  <button class="mini" data-icon="close" id="leanClose" aria-label="收起调节"></button>
+ </div>
+ <div class="leanMeter">
+  <div class="leanBooks" aria-hidden="true"></div>
+  <div><small>书架实况</small><strong id="leanStatus"></strong></div>
+ </div>
+ <div class="leanRanges">
+  <label for="leanAngle"><span>最大角度</span><input id="leanAngle" type="range" min="0" max="12" step="0.5"><output for="leanAngle"></output></label>
+  <label for="leanGap"><span>触发间隙</span><input id="leanGap" type="range" min="4" max="160" step="1"><output for="leanGap"></output></label>
+  <label for="leanDelay"><span>等待时间</span><input id="leanDelay" type="range" min="0" max="1200" step="50"><output for="leanDelay"></output></label>
+ </div>
+ <p class="leanTip">抽出一本书，观察空隙两侧。间隙足够宽并保持一段时间后，书才会往空处靠。空间越窄，实际倾角越小。</p>
+ <div class="leanFoot"><button id="leanReset">恢复默认</button><button id="leanDone" class="primary">收起</button></div>
+</section>
+<dialog id="options" aria-labelledby="optionsTitle">
+ <div class="bar"><h2 id="optionsTitle">小屋设置</h2><button id="close" class="mini" data-icon="close" title="关闭" aria-label="关闭设置"></button></div>
+ <div class="fields">
+ <label>自动提示<select id="delay"><option value="0">关闭</option><option value="5">静置 5 秒</option><option value="10">静置 10 秒</option></select></label>
+ <label>触碰音量<input aria-label="触碰音量" type="range" id="level" min="0" max="100" step="1" value="55"></label>
+ <label>减少动效<input type="checkbox" id="reduce"></label>
+ </div>
+ <button id="leanOpen" aria-controls="leanPanel"><span>自然倾斜</span><small id="leanSummary"></small><b>›</b></button>
+ <details id="info"><summary>操作与试玩记录</summary>
+ <p>直接拖动可以推齐或连推。长按约 0.18 秒拿起，或朝自己抽出。横移到两本书之间，再向里推。松手后轻推一下，让书脊齐平。</p>
+ <p>也可以先把抽出的书放在架前，腾出空隙后再插回去。这里一次能放一本。推两侧的绿色书挡可以收紧整排。</p>
+ <p>书脊排齐后，任选欣赏或收好。作品会留在本次打开的书房里。</p>
+ <p>只在本页记录匿名动作与时长。关闭页面前可以导出，数据不会上传。</p>
+ <button id="csv" class="pale"><i data-icon="down"></i>下载试玩 CSV</button>
+ </details>
+ <button id="resume" class="primary">回到书架</button>
+</dialog>
+<dialog id="exit" aria-labelledby="warning">
+ <h2 id="warning">这次调整还没收好</h2>
+ <p id="exitText">现在回书房会放弃这次调整。</p>
+ <div class="row"><button class="pale" id="discard">放弃调整</button><button id="stay" class="primary" autofocus>继续整理</button></div>
+</dialog>
+<script>/*JS*/</script>
+</body>
+</html>

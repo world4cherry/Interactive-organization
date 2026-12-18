@@ -1,0 +1,19 @@
+{
+  "version":1,
+  "title":"极光快递",
+  "theme":"aurora",
+  "items":[
+    {"id":"station","kind":"station","x":0,"y":0.34,"angle":-7},
+    {"id":"cottage","kind":"cottage","x":-2.62,"y":-3.73,"angle":-22},
+    {"id":"pine","kind":"pine","x":-4.37,"y":1.25,"angle":-17},
+    {"id":"snowman","kind":"snowman","x":4.95,"y":-1.14,"angle":21},
+    {"id":"gift","kind":"gift","x":0.84,"y":2.16,"angle":25},
+    {"id":"deer","kind":"deer","x":-0.85,"y":1.88,"angle":-11},
+    {"id":"cottage2","kind":"cottage","x":2.75,"y":-3.03,"angle":19},
+    {"id":"pine2","kind":"pine","x":0.25,"y":-4.95,"angle":17},
+    {"id":"snowman2","kind":"snowman","x":1.16,"y":4.28,"angle":-32},
+    {"id":"gift2","kind":"gift","x":-4.23,"y":-0.98,"angle":12},
+    {"id":"gift3","kind":"gift","x":3.48,"y":3.85,"angle":51},
+    {"id":"deer2","kind":"deer","x":4.32,"y":1.14,"angle":65}
+  ]
+}

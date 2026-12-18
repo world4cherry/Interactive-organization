@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整理小屋　M1.1 交互验收</title>
+<style>
+:root{--bg:#f5f3ed;--ink:#233c3c;--sub:#546869;--dark:#103f3e;--line:#dedfd7;--pap:#fffefa;--teal:#096c61;--amber:#a14218}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.8 'Microsoft YaHei','PingFang SC',sans-serif;margin:0}
+button,select,input,textarea{font:inherit;color:inherit;line-height:1.55;background:var(--pap);border:1px solid #cdd5cc;border-radius:8px;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #eda85e;outline-offset:2px}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.45;letter-spacing:.04em}h2{font-size:24px;line-height:1.5;letter-spacing:.02em}h3{font-size:17px;margin:23px 0 8px}p{margin-top:10px}
+main,.row{width:min(1210px,94%);margin:auto}
+header{background:#133e3c;color:#fff9eb;overflow:hidden;position:relative}
+header .row{position:relative;padding:27px 0 28px}
+header small{letter-spacing:2px;color:#acd6c6;font-weight:600}header p{color:#cbe2d9;margin-top:6px}
+.mark{display:flex;gap:9px;align-items:end;position:absolute;right:70px;bottom:-36px;transform:rotate(15deg)}
+.mark i{--tone:#eda147;display:block;width:32px;height:127px;background:linear-gradient(to right,#ffffff35 0 25%,transparent 25% 75%,#0002 75%),var(--tone);position:relative;box-shadow:4px 6px 3px #0003}
+.mark i:before{content:'';display:block;width:100%;height:39px;position:absolute;bottom:99%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(var(--tone) 33%,#ffdfad 33%)}
+.mark i:nth-child(2){--tone:#ed8063;height:106px}.mark i:nth-child(3){--tone:#89c3a7;height:143px}.mark i:nth-child(4){--tone:#ecbb55;height:95px}
+nav{background:var(--pap);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav .row,.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav button{border:0;white-space:nowrap;padding:15px 18px;border-radius:0;border-bottom:3px solid transparent;font-weight:bold;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--teal);border-color:var(--teal)}
+nav span{font-size:13px;margin-left:auto;color:var(--sub)}
+.doc{display:grid;grid-template-columns:234px minmax(0,1fr);gap:24px;margin:26px auto 74px;align-items:start}
+aside{position:sticky;top:85px;display:grid;gap:5px}
+aside button{display:flex;gap:10px;background:none;border:0;text-align:left;font-size:14px}aside button b{color:var(--teal);font-size:12px;line-height:22px}aside strong{padding:6px 12px;color:var(--sub);font-size:13px}
+aside button:hover{background:#e3ece5}
+article,.panel,.case{background:var(--pap);border:1px solid var(--line);border-radius:15px;padding:27px 32px;margin-bottom:19px;scroll-margin-top:83px}
+.lead{color:var(--teal);font-weight:600;font-size:16px;margin:12px 0 19px}
+.n{display:inline-block;font-size:13px;letter-spacing:1px;margin-right:14px;color:#9c4a24;vertical-align:middle}
+.slab{overflow:auto;border-radius:8px;border:1px solid var(--line);margin:11px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7}
+th,td{padding:11px 14px;text-align:left;vertical-align:top}th{background:#e5efe9;color:#234e47}td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600;min-width:118px}tr:nth-child(even) td{background:#faf9f4}tr td+td,tr th+th{border-left:1px solid #eaebe5}
+table.wide{min-width:645px}#plan0 th:nth-child(2){min-width:84px}#plan3 td:nth-child(3){overflow-wrap:anywhere}#plan3 .wide td:nth-child(3){font-size:13px;color:var(--teal)}
+.test{border-top:1px solid var(--line);padding:15px 0 13px}.test p{margin:4px 0;font-size:14px}
+.id,.tag{font-weight:700;color:var(--teal);font-size:13px;margin-right:9px;display:inline-block}
+.tag{padding:2px 9px;font-weight:500;border-radius:6px;background:#e4f0eb}
+.sub,.test small,.status{font-size:13px;color:var(--sub)}
+.test button{float:right;margin-left:8px;color:var(--teal);font-size:13px}
+#review{margin:24px auto 60px}
+.tools{margin:12px 0}.tools label{font-size:13px;display:grid;gap:3px}.tools label input{width:180px}
+.tools input,.tools select{font-size:14px}.stats{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+progress{accent-color:var(--teal);max-width:100%}
+.case{padding:21px 27px;border-left:5px solid #becbc5}
+.case[data-result="通过"]{border-left-color:#147a65}.case[data-result="退回"],.case[data-result="阻塞"]{border-left-color:#c2572b}
+.case h3{margin:2px 0 8px}.case p{margin:4px 0}.case .tools{gap:17px;margin-bottom:0;align-items:flex-start}
+.case label{font-weight:600;color:var(--sub)}
+.case label select,.case textarea{color:var(--ink);font-weight:400;font-size:14px;min-height:41px}
+.case textarea{width:100%;resize:vertical}.grow{flex:1 1 310px}
+#msg{color:var(--amber);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+.doc{display:block;margin:14px auto}aside{position:static;display:flex;flex-wrap:wrap;gap:3px;margin-bottom:15px}aside button{font-size:12px;gap:4px;padding:4px 7px}aside strong,.mark,nav span{display:none}h1{font-size:22px}h2{font-size:20px}header .row{padding:18px 4px}header p{font-size:13px}nav button{padding:12px 8px;font-size:14px}nav .row{gap:7px}nav #print{margin-left:auto;font-size:12px}article,.panel,.case{padding:17px 15px;margin-bottom:13px}td,th{padding:9px}table{min-width:480px}.tools{gap:7px}.tools label input{width:146px}.case .tools{gap:10px}.test button{float:none;display:block;margin:6px 0}body{font-size:14px}main,.row{width:95%}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10pt}nav,aside,.mark,.test button,#filters,#actions,#msg,.noprint{display:none!important}header{color:var(--dark);background:none}header p,header small{color:var(--sub)}header .row{padding:0 0 10px}main,.row,.doc{width:100%;display:block;margin:0}article,.panel,.case{padding:0;border:none;margin:12px 0}article+article{break-before:page}.slab{overflow:visible;border:none}table,table.wide{min-width:0;font-size:9pt}td,th{padding:5px 8px;border:1px solid #ccc}h1{font-size:17pt}h2{font-size:14pt}h3{font-size:12pt;break-after:avoid}tr,.test,.case{break-inside:avoid}.case{border-bottom:1px solid #ccc;padding:6px 0}.test{padding:6px 0}.lead{font-size:11pt}.tools{gap:6px}.tools label input{width:140px}.test p,.case p{font-size:10pt}.case textarea{display:none}.printnote{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head>
+<body>
+<header><div class="row"><small>全世界都欠我一个整齐　　2026.12.17</small><h1>整理小屋　M1.1 交互验收</h1><p>先试拿起、叠放和下对齐，再试听软垫推杯。12 项团队自测已完成，等待项目方复核。</p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></header>
+<nav><div class="row"><button data-tab="spec">需求规格</button><button data-tab="plan">项目计划</button><button data-tab="review">逐项验收</button><span id="total"></span><button id="print">打印本页</button></div></nav>
+<main>
+<div class="doc" id="spec"></div><div class="doc" id="plan" hidden></div>
+<div id="review" hidden>
+<div class="panel">
+<h2>团队验证与项目方验收</h2>
+<p class="sub">本表只收录 M1.1 的 12 项。填写复核人和日期后逐项签收或退回。实测路径相对本轮单独归档的 evidence 目录。手机采用触控模拟，真机体验与听感请独立复核。打印与 CSV 使用当前筛选，备份包含全部项目。</p>
+<div id="meta" class="tools"></div>
+<div id="actions" class="tools"><button class="primary" id="backup">下载全部备份</button><button id="restore">恢复备份</button><input type="file" id="file" accept=".json" hidden><button id="csv">导出筛选 CSV</button><button id="fresh">新建一轮</button><span class="status" id="saved"></span></div>
+<div id="msg" role="status"></div>
+<div class="stats" id="overall"></div>
+<div class="tools" id="filters"><select id="phase" aria-label="验收阶段"><option value="">全部阶段</option></select><select aria-label="优先级" id="pri"><option value="">全部优先级</option><option>P0</option><option>P1</option></select><select id="condition" aria-label="状态"><option value="">全部状态</option><option>尚未签收</option><option>待项目方复核</option><option>失败或受阻</option><option>已签收</option></select><input id="find" class="grow" placeholder="编号、物件或主责" aria-label="查找条目"><button id="reset">全部显示</button></div>
+<div class="sub" id="count"></div></div>
+<div id="list"></div></div></main>
+<script type="application/json" id="source">{"spec": [{"title": "M1.1　拿起、摆放与材质反馈", "lead": "玩家可以推着走，也可以从上方拿过去。玩家指定参考边，并在不同视角下检查同一摆法。游戏保留原有主观摆放自由，不设置唯一构图。", "blocks": [["试验范围", "本轮验证桌面整理的操作手感、空间承托、参考线和材质声音。下列参数为 M1.1.0 试验值。重点记录具体物件与动作瞬间的体验。"], ["按住、拿起、放下", "默认直接移动为推，停留后为拿。手指离开再落定。自动识别以屏幕位移和时间判断，触发后固定本次意图。拿取优先是备选方案，仅在非法位置稍停时转为从原位推挤。固定推移与固定拿起提供对照。推一摞时整组移动，拿其中一件时只带走它及上层。", "物件数据由 id、类型、中心 x/y、底面 z、自身厚度、宽高、支撑父件和保留的朝向字段构成。运动以平行桌面的矩形占位加高度区间计算。拿起时跨越静物，以投影边界显示松手结果。支撑关系不允许闭环。不同高度允许平面投影重叠。", [["下层", "允许承托", "本轮稳定条件"], ["桌垫", "任意试验物件", "整组占位位于有效边界内"], ["书册", "书册、彩铅", "书册覆盖自身投影至少 60%。彩铅中心落在有效区，短边重叠达到自身短边的 55%"], ["软垫", "另一只软垫", "覆盖至少 60%，中心稳定，下层受压。形变用于表现"], ["木托盘", "杯子、笔、书、笔盒", "占位落在内沿，四边保留 12 格"], ["杯口、笔身、笔盒", "不承托", "无稳定支撑时标记叉号，松手回退"]], "书和软垫的稳定中心区域为底层长宽各 90% 的中央区域。桌面轴向坐标为 900 × 510，允许区域 x 为 28～872，y 为 26～484。支撑判定使用简化占位，未模拟倾倒、破碎、滚落或任意方向的刚体旋转。", {"ids": ["H01", "H02", "H03"]}], ["机位与可读性", "仰角以桌面为基准。四个预设重置水平角与缩放，连续滑杆可单独调节。取物按可见几何优先命中，触点映射以抓取高度为基准。用落点框处理遮挡，允许在放大后裁切边缘。不得因切换机位移动已摆物件。", {"ids": ["V01", "V02"]}], ["玩家设置对齐线", "桌面环境边缘、可移动物件形成普通候选。玩家可固定自己的基准位置并选择物件的哪条边靠过去。取线记录当时位置，后续不跟随原物件。线作为操作辅助，禁止一键重排。只有靠近时吸附，离开阈值后释放。", {"ids": ["G01", "G02"]}], ["声音由接触双方决定", "八种音色为书册、笔盒、玻璃杯、彩铅、布垫、托盘、桌垫和木桌。以双向相同的材质组合选择音色，由相对法向运动、压力和连锁传递距离调整响应。低于阈值或并发受限的事件须能查出原因。试听和游戏用同一套合成及音量规则。接触时序验收到浏览器声源提交，实体输出延迟单列。", {"ids": ["SND01", "SND02", "SND03"]}], ["调试数据与验收范围", "试验台的参数文件可以保存机位、参考线、操作偏好和声音覆盖值。全记录另存布局、最近手势、最多 480 个事件。重放在临时桌面执行，结束恢复原桌面。仅支持同版本数据。刷新前需导出，不能将试验记录当作正式房间存档。", {"ids": ["R01", "ENG01"]}]]}], "plan": [{"title": "M1.1　手感试验台迭代与验收", "lead": "本轮交付 M1.1.0，先验证交互体验，再评估哪些辅助工具适用于正式场景。", "blocks": [["工作顺序与团队职责", [["工作", "主责", "完成依据"], ["支撑、升降、整组撤销", "物理交互程序", "高度、合法面、取消与撤销的自动测试"], ["立体观察和动作造型", "技术美术、图形程序", "相机投影、宽书侧面、托盘、软垫与落点预览"], ["输入、调试与参考线", "主程、工具程序", "两种自动策略、手动选择、逐件下对齐、重放"], ["碰撞与材质试听", "音效设计、音频程序", "材质对、传力、触发时刻和实际声源样本"], ["封版与核对", "制作人、独立测试", "离线重建、鼠标与触控复核、证据索引"]]], ["项目方验收建议", "先在 45° 把小书放到大书上，再叠一支笔，试拿上层、推底层。把杯子放到托盘并一起搬走。在书册以第二本底边作基准逐本靠齐。最后用软垫把杯子推到边缘，和直接推杯、两只杯互碰作对照。", "如偏好与默认设置不同，下载试验记录，并在对应编号内记下物件、动作、预设和调整方向。保留主观听感、真机复核与正式任务的独立结论。"]]}], "checks": [{"id": "H01", "name": "推移、拿起与意图切换", "stage": "M1.1", "p": "P0", "owner": "交互程序", "act": "直接拖动，途中停住再动。随后按住至抬起再移动。试拿取优先与手动模式。", "ok": "自动模式移过 4 CSS 像素即固定为推移。默认 180 ms 长按拿起，可调 100～500 ms。已推不因中途停顿变成拿起。拿取优先时，非法落点停留约 480 ms 可转推。手动可固定推或拿。", "proof": "输入状态和实操录像", "part": 1}, {"id": "H02", "name": "跨越、承托与整组搬动", "stage": "M1.1", "p": "P0", "owner": "物理交互", "act": "从中书上空移过，将三本书叠好并放笔。拿走笔，再推最下层。两杯同放托盘并端走。叠两只软垫。", "ok": "跨过时下层坐标不变，无碰声。落下后高度与支撑面一致。推整组与端底层保留相对位置，拿顶层不移动底层。下层软垫受压，取走上层能复原。", "proof": "支撑关系、动作截图和双视口录像或截图", "part": 1}, {"id": "H03", "name": "无效落点、中断与撤销", "stage": "M1.1", "p": "P0", "owner": "主程", "act": "让杯子搭在杯沿，或让载物托盘部分出界。有效放置后撤销一次。另试主指取消、副指抬起和失焦。", "ok": "能看到实际预览边界。非法落点有叉号及文字，松手或中断恢复整组且不加步数。合法放置与候选一致，撤销后每件位置误差不超过 0.1 格，支撑 ID 不变。", "proof": "输入事件和前后快照", "part": 1}, {"id": "V01", "name": "四个机位与三维命中", "stage": "M1.1", "p": "P0", "owner": "图形程序", "act": "依次切换 90°、69°、45°、30°，从相同抓点拖动。再改水平角和缩放，检查抓取和复位。", "ok": "切换视角不重排、不计步。允许俯仰 30～90°、水平角 ±40°、缩放 75%～145%。手势以抓取物高度映射，优先命中可见模型。相机恢复 69°、0°、100%。", "proof": "投影测试与多机位截图", "part": 1}, {"id": "V02", "name": "侧面造型与遮挡", "stage": "M1.1", "p": "P1", "owner": "技术美术", "act": "检查书脊、杯底、托盘与猫。用手机横竖屏在 45° 观察抬起、落点与参数抽屉。", "ok": "常用机位下能分清上层、下层和落点。装饰不截获物件操作，落点轮廓能穿过遮挡看见。100% 时可恢复全桌。记录窄屏取舍。", "proof": "侧面审看与移动端截图", "part": 1}, {"id": "G01", "name": "依照玩家指定的边缘排齐", "stage": "M1.1", "p": "P0", "owner": "交互程序", "act": "在书册用「从物件取线」取得第二本书的下边缘。逐本拖其他三本，之后把其中一本拉出脱离范围。", "ok": "四本不同高度的书可移动至统一底边，误差 ≤0.1 格。用户线优先于普通对齐，参考物和未触碰物件不自动重排。主动拉开后可保留不齐的结果。", "proof": "四册底边及线吸附回归", "part": 1}, {"id": "G02", "name": "建立与管理参考线", "stage": "M1.1", "p": "P0", "owner": "工具程序", "act": "拖出横竖两线，改边缘、位置、锁定和隐藏状态，换场景再回来。试删除与清空。", "ok": "桌垫上边和左边可以拉出线。可从物件左、中、右或上、中、下取线。锁定不能误拖，隐藏不吸附。横竖交叉可同时使用，线不越过物理限制。每桌独立，最多 8 条。", "proof": "管理操作与双指模拟截图", "part": 1}, {"id": "SND01", "name": "双方材质决定接触音", "stage": "M1.1", "p": "P0", "owner": "音效设计", "act": "同力试听软垫碰书、软垫碰杯、玻璃互碰。交换材质顺序，比较同杯落在不同支撑上的发声。", "ok": "八种声材质含自身，共 36 对。同条件交换顺序波形一致。默认值下软垫碰杯的波形峰值低于两杯相碰，软垫碰书低于书碰书。同一物件放下按真实支撑选材质。", "proof": "音频采样、试听对照", "part": 1}, {"id": "SND02", "name": "碰撞传播、接触与静音", "stage": "M1.1", "p": "P0", "owner": "音效程序", "act": "在全桌用软垫推书、再推杯至桌沿，比较快慢移动、挤压和静止。开静音重放，试播放中关声。", "ok": "新接触触发一次，默认软垫驱动的后续碰声衰减。同帧同类合并并限制并发。滑动、受压、放下按动作触发。有效声源的启动与事件相差 ≤1 渲染帧，静音停止播放，保持接触无连续撞击。", "proof": "真实声源记录及信号峰值", "part": 1}, {"id": "SND03", "name": "逐对试听与调音", "stage": "M1.1", "p": "P0", "owner": "技术美术、音效", "act": "调节一对材质的响度、明亮度，再试连锁传声、软物吸声、滑动与挤压、碰撞合并。导出、恢复、导入。", "ok": "可在面板试听轻碰、重碰、滑动、挤压、放下和传递。局部覆盖只改选中组合，设置可以恢复。试听能查到材质对、状态与增益。", "proof": "试听记录与调节文件", "part": 1}, {"id": "R01", "name": "立体手势与参数重放", "stage": "M1.1", "p": "P0", "owner": "工具程序", "act": "导出含参考线、非默认机位与调音的记录。重载叠好书后的手势，用 B 或半速对照。导入错误文件。", "ok": "参数和记录分开。回放能重建起始支撑、抓点、操作方式、参考线和轨迹。播放完或停止后恢复用户桌面、历史和步数。损坏文件拒绝导入，保留原设置。", "proof": "参数文件与回放前后快照", "part": 1}, {"id": "ENG01", "name": "模块边界与离线交付", "stage": "M1.1", "p": "P0", "owner": "主程、独立测试", "act": "从干净的源码目录构建，回归推挤、交换、辅助、输入异常、音量和两组预设。抽查模块间依赖。", "ok": "八张桌面共用支撑和交互规则。相机、音效、参考线可独立替换。重建单文件与交付件字节相同，模块测试和 30 组输入检查通过，运行无服务依赖。", "proof": "构建校验、测试与源码索引", "part": 1}], "stages": [["M1.1", "空间与手感升级", "6～9", "主程、技术美术、音效、独立测试", "推拿切换、支撑关系、视角和参考线、材质对发声、参数重放。", "同一次摆放在不同视角下验收，附离线 HTML、验收手册与自测记录。", "按动作或材质对退回问题，修复后沿原手势复验。"]]}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('source').textContent), tests=data.checks;
+const byID=Object.fromEntries(tests.map(c=>[c.id,c]));
+const key='tidy.feel.lab.review.M1.1.0.c2e65e80', team=['待验证','通过','失败','受阻'], owner=['待复核','签收','退回'];
+const fields=['构建号','设备与浏览器','团队验证人','项目方复核人','验收日期'];
+const init=()=>({schema:key,meta:fields.map(()=>''),
+ rows:Object.fromEntries(tests.map(c=>[c.id,{t:team[0],v:owner[0],n:''}]))});
+function validate(x){
+ if(x?.schema!==key||!Array.isArray(x.meta)||x.meta.length!==fields.length||!x.meta.every(v=>typeof v==='string')||tests.some(c=>{
+  const r=x.rows?.[c.id];
+  return !r||!team.includes(r.t)||!owner.includes(r.v)||typeof r.n!=='string'||r.v==='签收'&&(r.t!=='通过'||!r.n.trim()||!x.meta.every(s=>s.trim()));
+ }))throw Error('文件不完整或版本不匹配');
+ return x
+}
+let state={"schema": "tidy.feel.lab.review.M1.1.0.c2e65e80", "meta": ["M1.1.0", "Windows · Edge 159 · 鼠标与模拟触控", "制作人、程序、美术及独立验证 Agent", "", ""], "rows": {"H01": {"t": "通过", "v": "待复核", "n": "已分别实测立即推、停顿不转拿、长按、手动拿取和受阻转推。见 sessions/results.json、mobile/report.json。"}, "H02": {"t": "通过", "v": "待复核", "n": "叠书与彩铅底高 0、50、100、150 格。托盘装两杯整体平移。布垫叠放底高 78 格。见 sessions、tests.log、mobile/08-tray.png。"}, "H03": {"t": "通过", "v": "待复核", "n": "杯叠杯与托盘越界均回退。组取消、整组撤销和失焦回归通过。见 sessions/unstable.png、qa/input.md、mobile/report.json。"}, "V01": {"t": "通过", "v": "待复核", "n": "240 组投影组合，四个预设机位和平移、旋转机位通过。见 tests.log、sessions/camera45.png、sessions/rotated.png。"}, "V02": {"t": "通过", "v": "待复核", "n": "双描边和无效叉号可见。手机横屏顶部较紧、竖屏留白偏多。见 mobile/01-portrait.png 至 08-tray.png、sessions/stack45.png。"}, "G01": {"t": "通过", "v": "待复核", "n": "四册下沿均为 400 格。覆盖边缘、中心、普通对齐冲突及脱离，另补跨行移动找新邻居用例。见 sessions/guides.png、sessions/results.json、tests.log。"}, "G02": {"t": "通过", "v": "待复核", "n": "桌边拖线、改位置、切换边缘、锁定、隐藏及删除均通过。见 sessions/results.json、mobile/05-lines.png。"}, "SND01": {"t": "通过", "v": "待复核", "n": "受控同速软垫碰玻璃峰值约 0.02133，玻璃互碰约 0.14296。落杯与正反顺序检查通过。见 audio/report.md、tests.log。"}, "SND02": {"t": "通过", "v": "待复核", "n": "软垫碰书以及杯撞边的传递衰减经浏览器声源核对。提交、限声、静音与停止通过。见 audio/browser.json、settings/browser.json。"}, "SND03": {"t": "通过", "v": "待复核", "n": "通过独立试听及重载验证，含反向、变调、局部和整体恢复。见 audio/panel.png、audio/adjusted.json、audio/report.md。"}, "R01": {"t": "通过", "v": "待复核", "n": "A、B、手调、手势、含四层布局的记录重载成功。回放不改原桌面，非法版本拒绝。见 sessions/stack.json、sessions/gesture.json、settings。"}, "ENG01": {"t": "通过", "v": "待复核", "n": "重建结果及模块回归见 docs/self-test.md。README.md 说明各模块责任和测试入口。"}}},allowStore=true;
+function save(){
+ try{if(!allowStore)throw Error();localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='已存本机，交接前请下载备份'}
+ catch{$('saved').textContent='仅保存在当前页面，请下载备份'}
+}
+try{const r=localStorage.getItem(key);if(r)state=validate(JSON.parse(r));$('saved').textContent=r?'已读取本机记录':'仅在本机保存，交接前请下载备份'}catch{allowStore=false;$('saved').textContent='存储不可用或旧记录异常，请另存备份'}
+function tab(id){
+ for(const b of document.querySelectorAll('nav [data-tab]')){
+  const active=b.dataset.tab===id;b.setAttribute('aria-selected',active);
+  $(b.dataset.tab).hidden=!active;
+ }
+ window.scrollTo(0,0)
+}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab);
+$('print').onclick=()=>window.print();
+const num=k=>String(k+1).padStart(2,'0');
+function bit(b){
+ if(typeof b==='string')return '<p>'+b+'</p>';
+ if(Array.isArray(b))return '<div class="slab"><table class="'+(b[0].length>=4?'wide':'')+'"><thead><tr>'+b[0].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+b.slice(1).map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return b.ids.map(k=>{const c=byID[k];return '<div class="test"><button data-jump="'+k+'">记录验收 ↗</button><span class="id">'+k+'</span><b>'+c.name+'</b>　<small>'+c.stage+'　'+c.p+'　'+c.owner+'</small><p>'+c.act+'</p><p><strong>通过标准　</strong>'+c.ok+'</p><small>留证　'+c.proof+'</small></div>'}).join('')
+}
+for(const type of ['spec','plan']){
+ const pages=data[type];
+ $(type).innerHTML='<aside><strong>目录　v1.1</strong>'+pages.map((s,i)=>'<button data-to="'+type+i+'"><b>'+num(i)+'</b>'+s.title+'</button>').join('')+'</aside><div>'+pages.map((s,i)=>'<article id="'+type+i+'"><h2><span class="n">'+num(i)+'</span>'+s.title+'</h2><p class="lead">'+s.lead+'</p>'+s.blocks.map(([h,...parts])=>'<h3>'+h+'</h3>'+parts.map(bit).join('')).join('')+'</article>').join('')+'</div>';
+}
+document.querySelectorAll('[data-to]').forEach(el=>el.onclick=()=>$(el.dataset.to).scrollIntoView());
+document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>{
+ tab('review');clearFilters();$('find').value=el.dataset.jump;filter();$('list').scrollIntoView({block:'nearest'})
+});
+$('meta').innerHTML=fields.map((v,i)=>'<label>'+v+'<input id="m'+i+'" '+(i===4?'type="date"':'')+'></label>').join('');
+fields.forEach((v,i)=>$('m'+i).onchange=e=>{
+ const val=e.target.value.trim();
+ if(val!==state.meta[i]&&state.meta[i]&&tests.some(c=>state.rows[c.id].v==='签收')){
+  if(!confirm('验收信息更改后，已签收的条目将回到待复核。不同构建建议先备份，再新建一轮。是否更改？')){e.target.value=state.meta[i];return}
+  Object.values(state.rows).forEach(r=>{if(r.v==='签收')r.v='待复核'})
+ }
+ state.meta[i]=val;sync();save()
+});
+for(const [code,n] of data.stages)$('phase').add(new Option(code+' '+n,code));
+function result(r){return r.v==='退回'?'退回':r.v==='签收'?'通过':['失败','受阻'].includes(r.t)?'阻塞':'待验'}
+const options=vs=>vs.map(v=>'<option>'+v+'</option>').join('');
+$('list').innerHTML=tests.slice().sort((a,b)=>a.stage.localeCompare(b.stage)).map(c=>
+ '<section class="case" id="r'+c.id+'"><h3><span class="id">'+c.id+'</span>'+c.name+'　<span class="tag">'+c.stage+'　'+c.p+'</span><span class="sub">'+c.owner+'</span></h3><p>'+c.act+'</p><p><b>通过标准　</b>'+c.ok+'</p><div class="sub">留证　'+c.proof+'</div><div class="tools"><label>团队验证<select class="t">'+options(team)+'</select></label><label>项目方验收<select class="v">'+options(owner)+'</select></label><label class="grow">实测、证据与复测意见<textarea class="ntext" rows="4" placeholder="记录结果、证据位置或未通过原因"></textarea><span class="printnote" hidden></span></label></div></section>').join('');
+for(const c of tests){
+ const el=$('r'+c.id);
+ for(const [field,cls] of [['t','t'],['v','v'],['n','ntext']]){
+  const input=el.querySelector('.'+cls);
+  input.addEventListener(field==='n'?'input':'change',()=>{
+   const r=state.rows[c.id],val=input.value;
+   $('msg').textContent='';
+   if(field==='v'&&val==='签收'&&(r.t!=='通过'||!r.n.trim()||!state.meta.every(v=>v.trim()))){
+    input.value=r.v;const m='请先填写全部验收信息，确认团队通过，并记录实测和证据。';
+    $('msg').textContent=m;window.alert(m);return
+   }
+   if(field!=='v'&&r.v==='签收'){r.v='待复核';el.querySelector('.v').value=r.v}
+   r[field]=val;el.dataset.result=result(r);el.querySelector('.printnote').textContent=r.n;
+   save();if(field==='n')summary();else filter()
+  });
+ }
+}
+function sync(){
+ fields.forEach((v,i)=>$('m'+i).value=state.meta[i]);
+ for(const c of tests){
+  const r=state.rows[c.id],el=$('r'+c.id);
+  el.querySelector('.t').value=r.t;el.querySelector('.v').value=r.v;el.querySelector('.ntext').value=r.n;
+  el.querySelector('.printnote').textContent=r.n;el.dataset.result=result(r)
+ }
+ filter()
+}
+function summary(){
+ const accepted=c=>state.rows[c.id].v==='签收',all=tests.filter(accepted).length;
+ const group=tests.filter(c=>!$('phase').value||c.stage===$('phase').value);
+ const p0=group.filter(c=>c.p==='P0'),ok=p0.filter(accepted).length;
+ $('total').textContent='已签收 '+all+' / '+tests.length+'　　v1.1';
+ $('overall').innerHTML='<b>'+($('phase').value||'本轮')+'　P0 签收 '+ok+' / '+p0.length+'</b><progress value="'+ok+'" max="'+p0.length+'"></progress><span>失败、受阻或退回 '+group.filter(c=>['退回','阻塞'].includes(result(state.rows[c.id]))).length+' 项</span>';
+}
+let visible=[];
+function filter(){
+ const stage=$('phase').value,cond=$('condition').value,pri=$('pri').value,q=$('find').value.trim().toLowerCase();
+ visible=[];
+ for(const c of tests){
+  const r=state.rows[c.id],v=result(r);
+  const show=(!stage||c.stage===stage)&&(!pri||c.p===pri)&&(!q||(Object.hasOwn(byID,q.toUpperCase())?c.id===q.toUpperCase():Object.values(c).join(' ').toLowerCase().includes(q)))&&(!cond||
+   cond==='尚未签收'&&v!=='通过'||cond==='待项目方复核'&&r.t==='通过'&&r.v==='待复核'||cond==='失败或受阻'&&['退回','阻塞'].includes(v)||cond==='已签收'&&v==='通过');
+  $('r'+c.id).hidden=!show;if(show)visible.push(c)
+ }
+ $('count').textContent='当前显示 '+visible.length+' / '+tests.length+' 项。上方统计按阶段汇总。';summary()
+}
+function clearFilters(){for(const s of ['phase','condition','pri','find'])$(s).value='';filter()}
+for(const s of ['phase','condition','pri','find'])$(s).oninput=filter;
+$('reset').onclick=clearFilters;
+function download(body,type,ext){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));
+ a.download='整理小屋-验收-'+(state.meta[0]||'未编号')+'-'+Date.now()+'.'+ext;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('backup').onclick=()=>download(JSON.stringify(state,null,2),'application/json','json');
+$('fresh').onclick=()=>{if(confirm('新建将清空本机当前验收表。请先下载备份。确定新建？')){state=init();clearFilters();sync();save();$('msg').textContent='已新建一轮验收。'}};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const value=validate(JSON.parse(await f.text()));
+  if(confirm('将用备份替换本机验收表。已保存当前记录并确定恢复？')){state=value;clearFilters();sync();save();$('msg').textContent='已恢复全部验收记录。'}
+ }catch{$('msg').textContent='未恢复。请检查备份格式和版本，原记录已保留。'}
+ e.target.value=''
+};
+$('csv').onclick=()=>{
+ const rows=[[...fields,'编号','阶段','级别','项目','主责','步骤','通过标准','留证要求','团队验证','项目方验收','实测与证据'],...visible.map(c=>{
+  const r=state.rows[c.id];return [...state.meta,c.id,c.stage,c.p,c.name,c.owner,c.act,c.ok,c.proof,r.t,r.v,r.n]})];
+ const quote=s=>'"'+(/^[\s]*[=+@-]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"';
+ download('\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8','csv')
+};
+tab('review');$('phase').value='M1.1';sync();
+
+
+</script></body></html>

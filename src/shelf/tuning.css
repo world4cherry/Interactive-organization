@@ -1,0 +1,66 @@
+#leanOpen{width:100%;justify-content:space-between;padding:0 14px;border-radius:14px;background:#f0e7d3;box-shadow:none;margin:0 0 19px;color:var(--ink)}
+#leanOpen small{font-weight:600;letter-spacing:0;color:var(--sea);margin-left:auto}
+#leanOpen b{font-size:24px}
+body.tuning{--tuner:clamp(286px,25vw,356px)}
+.tuning #playfield{right:var(--tuner)}
+#leanPanel{position:absolute;inset:0 0 0 auto;display:flex;flex-direction:column;justify-content:center;justify-content:safe center;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,2vw,28px);width:var(--tuner);background:#fff8e8;border-left:2px solid #fffaef;box-shadow:-5px 3px 24px #57311329}
+.leanHead,.leanMeter,.leanFoot,#leanPanel label{display:flex;align-items:center;gap:10px}
+.leanHead{justify-content:space-between}
+#leanTitle{font-size:20px;letter-spacing:1px}
+.leanSwitch{position:relative;margin-left:auto}
+.leanSwitch input{margin:0;position:absolute;opacity:0;inset:0;width:100%;height:100%;z-index:1}
+.leanSwitch span{display:block;box-shadow:inset 0 1px 4px #572e1821;background:#bcac90;border-radius:20px;width:44px;height:26px;padding:3px}
+.leanSwitch span:before{content:'';display:block;width:20px;height:20px;border-radius:50%;background:#fffdf3;box-shadow:0 2px 4px #3824085e}
+.leanSwitch input:checked+span{background:#168576}
+.leanSwitch input:checked+span:before{margin-left:18px}
+.leanSwitch input:focus-visible+span{outline:3px solid var(--sea);outline-offset:2px}
+.leanMeter{justify-content:space-evenly;flex-wrap:wrap;background:#f7eacb;padding:17px 5px;border-radius:17px;margin:24px 0 10px;text-align:center}
+.leanMeter small{display:block;color:#865435;font-size:12px}
+.leanMeter strong{font-size:13px;color:var(--sea);white-space:nowrap}
+.leanBooks{display:flex;align-items:flex-end;width:114px;justify-content:center;gap:5px;border-bottom:5px solid #bd7540;height:55px;border-radius:3px}
+.leanBooks i{display:block;position:relative;width:10px;border-radius:3px 3px 1px 1px;transform-origin:50% 100%;box-shadow:inset -2px 0 #58251726}
+.leanBooks i:before{content:'';display:block;inset:6px 1px;position:absolute;border-block:2px solid #ffe4a5}
+.leanRanges label{font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:20px}
+.leanRanges output{color:var(--sea);font-variant-numeric:tabular-nums}
+.leanRanges input{width:100%;height:24px;order:1;margin:0}
+.leanTip{margin:14px 0 20px;color:#856143;font-size:13px;font-weight:500;line-height:1.72}
+.leanFoot{justify-content:space-between;gap:14px}
+.leanFoot button{min-height:42px;font-size:14px;padding:0 12px;flex:1;white-space:nowrap}
+@media(max-width:780px),(max-height:610px){
+ #leanPanel{padding:14px}
+ #leanTitle{font-size:17px}
+ .leanRanges label{margin:4px 0;font-size:13px;flex-wrap:nowrap;min-height:36px}
+ .leanRanges input{flex:1;order:0;min-width:42px;width:24px}
+ .leanRanges output{min-width:58px;text-align:right}
+ .leanMeter{padding:7px 9px;margin:9px 0}
+ .leanMeter small,.leanBooks{display:none}
+ .leanTip{font-size:12px;margin:10px 0}
+ .leanFoot button{min-height:35px;font-size:13px}
+}
+@media(orientation:landscape) and (max-width:800px){
+ body.tuning{--tuner:clamp(224px,37vw,276px)}
+ .leanTip{display:none}
+ .tuning .foot button{padding-inline:9px}
+}
+@media(orientation:portrait) and (max-width:1040px),(max-width:535px){
+ body.tuning{--tuner:clamp(250px,37dvh,315px)}
+ .tuning #playfield{right:0;bottom:var(--tuner)}
+ #leanPanel{inset:auto 0 0;width:auto;height:var(--tuner);border-left:none;border-top:2px solid #fffef8;padding:10px clamp(14px,5vw,56px) max(12px,env(safe-area-inset-bottom))}
+ .leanTip{display:none}
+ .leanRanges label{display:flex;margin:3px 0;font-size:13px;flex-wrap:nowrap;min-height:35px}
+ .leanRanges input{flex:1;order:0;min-width:42px;width:25px}
+ .leanRanges output{min-width:62px;text-align:right}
+ .leanMeter{margin:5px 0;padding:4px}
+ .leanFoot{margin-top:7px}
+ .leanFoot button{min-height:36px;font-size:13px}
+}
+@media(max-height:649px) and (orientation:portrait){
+ body.tuning{--tuner:210px}
+ .tuning .round{width:36px;min-height:36px}
+ .tuning .head aside{gap:5px}
+ .leanRanges label{min-height:28px}
+ .leanMeter{display:none}
+}
+@media(max-width:368px) and (orientation:portrait){
+ .tuning .head #hint{position:absolute;left:44px}
+}

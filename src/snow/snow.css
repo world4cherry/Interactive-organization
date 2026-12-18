@@ -1,0 +1,66 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;color:#fff7dc;
+--gold:#ffdc91;--size:49px;--gap:11px;--padding:clamp(21px,3.35vw,55px)}
+body,main{margin:0;position:absolute;inset:0;background:#0e2047;overflow:hidden;isolation:isolate;user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}body,button{touch-action:manipulation}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#game{touch-action:none;outline:none}#snow,#night{pointer-events:none}
+.sprite{position:absolute;width:0;height:0}
+svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+header,.bottom{position:absolute;z-index:1;pointer-events:none}
+header{left:max(var(--padding),env(safe-area-inset-left));right:max(var(--padding),env(safe-area-inset-right));top:calc(3.7vh + env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between}
+#brand{text-shadow:0 3px 13px #061332b3;min-width:0;margin-right:10px}
+#brand h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1,h2{font-family:"STSong","Songti SC","FangSong","SimSun",serif;font-weight:900;margin:6px 0 0;line-height:1.25}
+h1{letter-spacing:.11em;font-size:clamp(32px,3.4vw,61px);-webkit-text-stroke:.42px}
+.eyebrow{color:var(--gold);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;letter-spacing:5.5px}
+.eyebrow svg{width:18px;height:18px;stroke-width:1.4}
+.eyebrow span{background:linear-gradient(90deg,#ffd780ad,#ffd78000);height:1px;width:47px}
+.actions,.group{display:flex;align-items:center;gap:var(--gap);pointer-events:auto}
+button{border:1px solid #f7dfa259;border-radius:50%;padding:0;display:inline-flex;flex:none;justify-content:center;
+align-items:center;gap:7px;height:var(--size);width:var(--size);font:inherit;font-weight:650;font-size:16px;color:#fff2cf;
+background:linear-gradient(#314972e6,#172848e6);box-shadow:inset 0 1px 1px #ffffff26,0 4px 10px #050c2424;
+cursor:pointer;outline-offset:4px;transition:transform .14s,filter .14s,opacity .2s}
+.actions button{--size:43px}
+button:not(:disabled):active{transform:translateY(2px) scale(.97)}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible{outline:2px solid #ffe093}
+button.wide,button.primary{padding-inline:24px;width:auto;border-radius:34px;font-size:16px}
+button.primary{background:linear-gradient(#fff1bf,#ffd581 68%,#f7b45f);color:#5a331b;border:1px solid #ffedb8;box-shadow:0 4px 0 #a45b2a,0 7px 18px #040b2255,inset 0 1px 2px white}
+#depart{height:calc(var(--size) + 5px);padding-inline:33px;margin:0 7px;letter-spacing:.14em;font-size:19px;gap:10px}
+#depart.go{animation:ready 2s ease-in-out infinite}
+.reverse{transform:scaleX(-1)}
+.bottom{bottom:max(3.15vh,calc(env(safe-area-inset-bottom) + 16px));left:0;right:0;display:grid;justify-items:center;gap:15px}
+#message{font-size:16px;letter-spacing:.08em;text-align:center;line-height:1.5;font-weight:550;color:#f3f6ff;text-shadow:0 2px 4px #07132d,0 0 18px #0a152b}
+#message em{font-style:normal;color:var(--gold);font-weight:800}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-size:16px;background:radial-gradient(circle at center,#234979,#071630);letter-spacing:.14em;color:#ffdf9b;text-align:center;padding:16px}
+#load svg{width:50px;height:50px;animation:spin 8s linear infinite}
+dialog{background:linear-gradient(145deg,#253f65,#0e203e);border:1px solid #bdab81;color:#fff9e8;
+max-width:min(407px,92vw);padding:28px;border-radius:25px;box-shadow:0 18px 75px #02091f8c}
+dialog::backdrop{background:#06102999;backdrop-filter:blur(5px)}
+dialog p,.tips{font-size:15px;line-height:1.65;letter-spacing:.02em}
+dialog h2{font-size:26px;margin-top:15px}
+.tips{display:grid;grid-template-columns:max-content 1fr;gap:12px 16px}.tips b{color:var(--gold)}
+.minor{color:#bbcae6;font-size:13px}
+#close{width:100%;margin-top:6px}
+@keyframes ready{50%{filter:brightness(1.12) drop-shadow(0 0 11px #fabb5966)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.2);transform:translateY(-1px)}}
+@media(max-width:640px){
+ :root{--gap:8px;--size:clamp(38px,11vw,47px);--padding:5.1vw}
+ .actions button{--size:37px}svg{width:20px;height:20px}
+ .eyebrow{font-size:11px;gap:6px;letter-spacing:3.5px}.eyebrow svg{height:16px;width:16px}.eyebrow span{width:18px}
+ h1{font-size:clamp(26px,7.5vw,36px);margin-top:5px}
+ #depart{font-size:17px;letter-spacing:.09em;padding-inline:5vw;margin-inline:1vw;gap:5px}
+ button.wide,button.primary{padding-inline:3.1vw;font-size:14px}
+ #message{font-size:14px;max-width:94vw}
+ .bottom{bottom:calc(5vh + env(safe-area-inset-bottom))}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--size:36px;--gap:7px;--padding:18px}
+ header{top:15px}.actions button{--size:34px}
+ .eyebrow{font-size:10px;letter-spacing:2px}.eyebrow span{display:none}h1{font-size:24px}
+ .bottom{bottom:10px;gap:3px}#message{font-size:12px}
+ #depart,button.wide{padding-inline:19px;font-size:15px}svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

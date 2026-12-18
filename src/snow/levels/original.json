@@ -1,0 +1,13 @@
+{
+  "version":1,
+  "title":"雪夜小站",
+  "theme":"night",
+  "items":[
+    {"id":"station","kind":"station","x":-1.12,"y":-1.38,"angle":-13},
+    {"id":"cottage","kind":"cottage","x":2.62,"y":-2.9,"angle":21},
+    {"id":"pine","kind":"pine","x":-4.22,"y":-0.1,"angle":0},
+    {"id":"snowman","kind":"snowman","x":1.05,"y":1.4,"angle":15},
+    {"id":"gift","kind":"gift","x":3.82,"y":1.92,"angle":24},
+    {"id":"deer","kind":"deer","x":-0.63,"y":1.13,"angle":-23}
+  ]
+}

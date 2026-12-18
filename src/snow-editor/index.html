@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111c31">
+<title>雪境工坊 · 冬日音乐盒</title>
+<style>/*CSS*/</style>
+</head>
+<body data-tab="library">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="ic-cube" viewBox="0 0 24 24"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5l10 5 10-5 M12 12.5V22 M7 5l10 5"/></symbol>
+ <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 18V5q0-1 1-1h6l2 3h7q2 0 2 2v2 M3 19l3-8h17l-3 8Z"/></symbol>
+ <symbol id="ic-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="ic-open" viewBox="0 0 24 24"><path d="M3 16v4h18v-4M12 16V3m-5 5 5-5 5 5"/></symbol>
+ <symbol id="ic-save" viewBox="0 0 24 24"><path d="M3 4h14l4 4v12H3ZM8 4v6h8V4M7 20v-6h10v6"/></symbol>
+ <symbol id="ic-play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+ <symbol id="ic-publish" viewBox="0 0 24 24"><path d="M3 16v4h18v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6 M4 10H15Q21 10 21 16Q21 21 14 21H12"/></symbol>
+ <symbol id="ic-view" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+ <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+ <symbol id="ic-delete" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4 .3 7m3.7-7-.3 7"/></symbol>
+ <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></symbol>
+ <symbol id="ic-tune" viewBox="0 0 24 24"><path d="M4 6h3m4 0h9M4 12h9m4 0h3M4 18h3m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+ <symbol id="ic-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+ <symbol id="ic-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+ <symbol id="ic-turn" viewBox="0 0 24 24"><path d="M5 10a8 8 0 1 1 .7 6M4 4v7h7"/></symbol>
+ <symbol id="ic-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="ic-back" viewBox="0 0 24 24"><path d="M4 12h16M10 6l-6 6 6 6"/></symbol>
+ <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3M12 17h.01"/></symbol>
+</defs></svg>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffda91" stroke="none" d="M20 0 37 10V30L20 40 3 30V10Z"/><path d="m5 12 15 9 15-9M20 21v16m-8-10V16l15-9M12 8l15 9m-1 7 4 2m-4 2 4-6" stroke="#925325" stroke-width="2"/></svg><b>雪境工坊</b></div>
+ <button id="projects" title="新建关卡、切换模板与草稿"><svg><use href="#ic-folder"/></svg><span id="name">雪夜小站</span><svg><use href="#ic-caret"/></svg></button>
+ <span id="autosave"></span>
+ <div class="actions">
+  <button id="helpBtn" title="操作说明" aria-label="操作说明"><svg><use href="#ic-help"/></svg></button>
+  <button id="import" title="导入关卡 JSON" aria-label="导入关卡"><svg><use href="#ic-open"/></svg><span>导入</span></button>
+  <input type="file" hidden id="file" accept=".json,application/json">
+  <button id="saveBtn" title="保存可编辑的 JSON 文件" aria-label="保存关卡"><svg><use href="#ic-save"/></svg><span>保存关卡</span></button>
+  <button id="preview"><svg><use href="#ic-play"/></svg>试玩</button>
+  <button class="primary" id="publishBtn"><svg><use href="#ic-publish"/></svg>导出<span>游戏</span></button>
+ </div>
+</header>
+<main>
+ <aside class="library">
+  <section>
+   <h2><svg><use href="#ic-cube"/></svg>摆件库<small>点击或拖入</small></h2>
+   <div id="palette"></div>
+  </section>
+  <section class="tree">
+   <h2><svg><use href="#ic-layers"/></svg>场景物件<small id="count"></small></h2>
+   <div id="objects"></div>
+  </section>
+ </aside>
+ <article id="viewport">
+  <canvas id="night" aria-hidden="true"></canvas>
+  <canvas id="game" tabindex="0" aria-label="编辑开局摆放，拖动摆件，拖空白处转动视角"></canvas>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="tools">
+   <div><button id="undoBtn" title="撤销 (Ctrl Z)" aria-label="撤销"><svg><use href="#ic-undo"/></svg></button>
+   <button id="redoBtn" title="重做 (Ctrl Shift Z)" aria-label="重做"><svg class="flip"><use href="#ic-undo"/></svg></button></div>
+   <button id="view"><svg><use href="#ic-view"/></svg><span>俯视</span></button>
+  </div>
+  <div id="hint"><svg><use href="#ic-move"/></svg><span>拖动摆件调整位置　·　拖动空白处环视</span></div>
+ </article>
+ <nav id="tabs"><button data-show="library">摆件库</button><button data-show="inspector">物件属性</button><button data-show="settings">关卡设置</button></nav>
+ <aside class="panel">
+  <section class="settings">
+   <h2><svg><use href="#ic-tune"/></svg>关卡设置</h2>
+   <label for="title">关卡名称</label><input type="text" id="title" autocomplete="off">
+   <label>天空与灯光</label>
+   <div class="pair skies">
+    <button data-theme="night"><i></i>雪夜</button>
+    <button data-theme="aurora"><i></i>极光</button>
+   </div>
+  </section>
+  <section class="inspector">
+   <h2><svg><use href="#ic-move"/></svg>物件属性</h2>
+   <p id="empty">选择场景中的摆件，调整位置和朝向。</p>
+   <div id="fields" hidden>
+    <div class="picked"><img alt="" id="image"><strong id="itemName"></strong><small id="positionStatus"></small></div>
+    <div class="pair"><label>横坐标 X<input type="number" id="x" step=".01"></label><label>纵坐标 Y<input type="number" id="y" step=".01"></label></div>
+    <label for="angle">朝向</label>
+    <div class="angle"><button id="left" title="向左转 15°" aria-label="向左转"><svg><use href="#ic-turn"/></svg></button><label><input type="number" id="angle" step="1"><span>°</span></label><button id="right" title="向右转 15°" aria-label="向右转"><svg class="flip"><use href="#ic-turn"/></svg></button></div>
+    <input aria-label="拖动旋转摆件" type="range" min="-180" max="180" step="1" id="scrub">
+    <div class="pair edit"><button id="clone"><svg><use href="#ic-copy"/></svg>复制</button><button id="remove"><svg><use href="#ic-delete"/></svg>删除</button></div>
+   </div>
+  </section>
+  <section class="check">
+   <h2><svg><use href="#ic-aim"/></svg>开局检查<small id="verified"></small></h2>
+   <div class="meter"><strong id="blocked"></strong><span>件占轨</span><div id="segments"></div></div>
+   <p id="advice" role="status"></p>
+  </section>
+ </aside>
+</main>
+<div id="toast" hidden role="status"></div>
+<dialog id="libraryDialog">
+ <button class="close" aria-label="关闭"><svg><use href="#ic-x"/></svg></button>
+ <h1>关卡与草稿</h1>
+ <p>选择一个起点，创建独立的关卡副本。</p>
+ <div class="templates">
+  <button id="original">雪夜小站<small>入门 · 6 件</small></button>
+  <button id="aurora">极光快递<small>进阶 · 12 件</small></button>
+  <button id="blank">＋ 空白关卡<small>自由创作</small></button>
+ </div>
+ <h3>本机草稿</h3><div id="drafts"></div>
+ <p>草稿保存在当前浏览器，请用「保存关卡」备份 JSON，方便交接和跨设备继续编辑。</p>
+</dialog>
+<dialog id="help">
+ <button class="close" aria-label="关闭"><svg><use href="#ic-x"/></svg></button>
+ <h1>制作一个小镇</h1>
+ <h3>01　摆开局</h3>
+ <p>点左上角关卡名新建或切换草稿。点击摆件自动寻找空位，或从摆件库拖入场景。可把同种物件放多次。</p>
+ <h3>02　留些事情给玩家做</h3>
+ <p>橙色代表占轨，红色代表重叠、出界或碰到停靠的列车。安排多件占轨，再留出能放下它们的空地。清空铁轨后，玩家就能发车。</p>
+ <h3>03　试玩与交付</h3>
+ <p>试玩到站后工坊会记下本次验证。保存关卡得到可编辑的 JSON，导出游戏得到可直接打开的独立 HTML。编辑中的红色问题也能存成草稿。</p>
+ <p>方向键微调，Shift 加速，Q / E 旋转，Delete 删除，Ctrl D 复制，Ctrl Z 撤销，Ctrl Shift Z 重做。Esc 取消拖动。</p>
+ <small>Three.js Editor r174　·　Rapier 3D　·　Kenney Holiday Kit</small>
+</dialog>
+<dialog id="playtest"><div class="testbar"><button id="return"><svg><use href="#ic-back"/></svg>返回工坊</button><strong>试玩模式</strong><span id="playStatus">不改动草稿</span></div><div id="player"></div></dialog>
+<div id="loading">正在布置雪境工坊…</div>
+<script id="player-source" type="application/json">/*PLAYER*/</script>
+<script>/*JS*/</script>
+</body></html>

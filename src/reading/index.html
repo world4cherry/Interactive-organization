@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>午后书架 · 书架和阅读桌 · 整理小屋</title>
+<style>/*CSS*/</style></head>
+<body data-phase="edit">
+<main id="playfield">
+<canvas id="canvas" aria-label="拖动推书，长按拿起，拖至桌面或另一册封面上叠放。点斜书扶正，点其他书选择操作。"></canvas>
+<div id="shade"></div>
+<div class="head">
+ <button id="home" class="round" data-icon="home" title="回书房" aria-label="回书房"></button>
+ <aside>
+ <button id="wide" class="round" aria-label="保持全景" title="保持全景"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M8 12h8"/></svg></button>
+ <button id="hint" class="round lamp" data-icon="bulb" aria-label="轻轻提示" title="轻轻提示"></button>
+ <button id="mute" class="round" title="静音" aria-label="静音"></button>
+ <button id="settings" class="round" data-icon="tune" aria-label="设置" title="设置"></button>
+ </aside>
+</div>
+<section id="caption" hidden>
+ <small id="overline"></small>
+ <h1 id="title"></h1>
+</section>
+<div id="toast" role="status" hidden></div>
+<div class="foot">
+ <div id="picker" class="row" hidden>
+  <button id="tipL">向左拨</button><button id="tipR">向右拨</button>
+  <button id="upright" class="primary">扶正</button><button id="lay">架上平放</button>
+  <button id="toDesk" class="primary">放桌上</button>
+  <button id="cancelPick" class="round" data-icon="close" aria-label="取消选中"></button>
+ </div>
+ <div class="row">
+ <div id="edits" class="group">
+   <button id="undo" data-icon="back" title="撤销" aria-label="撤销" disabled></button>
+   <span></span>
+   <button id="reset" data-icon="reset" title="重新整理" aria-label="重新整理"></button>
+ </div>
+ <div class="row" id="actions">
+  <button id="watch" class="pale" hidden><i data-icon="glint"></i>欣赏</button>
+  <button id="skip" class="pale" hidden>跳过<i data-icon="skip"></i></button>
+  <button id="replay" class="pale" hidden><i data-icon="replay"></i>重播</button>
+  <button id="again" class="pale" hidden><i data-icon="hand"></i>再摆摆</button>
+  <button id="save" class="primary" hidden><i data-icon="check"></i>收好</button>
+  <button id="open" class="primary" hidden><i data-icon="book"></i><span>整理书架</span></button>
+ </div>
+ </div>
+ <div id="progress" hidden><span></span></div>
+</div>
+<div id="error" hidden role="alert">暂时无法打开书架，请使用已开启 WebGL 2 的浏览器。</div>
+</main>
+<section id="leanPanel" hidden aria-labelledby="leanTitle">
+ <div class="leanHead"><h2 id="leanTitle">书架物理</h2>
+  <button class="mini" data-icon="close" id="leanClose" aria-label="收起调节"></button>
+ </div>
+ <div class="leanMeter"><div><small>上一次运动</small><strong id="leanStatus">试着拨一下书</strong></div>
+ <button id="tryTip" class="pale">试拨</button></div>
+ <div class="leanRanges">
+ <label for="gravity"><span>重力</span><input id="gravity" type="range" min="2" max="20" step="0.1"><output for="gravity"></output></label>
+ <label for="friction"><span>摩擦系数</span><input id="friction" type="range" min="0.15" max="1.2" step="0.05"><output for="friction"></output></label>
+ <label for="damping"><span>阻尼</span><input id="damping" type="range" min="0.2" max="6" step="0.1"><output for="damping"></output></label>
+ <label for="power"><span>手拨力度</span><input id="power" type="range" min="0.15" max="1" step="0.01"><output for="power"></output></label>
+ <label for="disturbance"><span>抽书扰动</span><input id="disturbance" type="range" min="0" max="0.45" step="0.01"><output for="disturbance"></output></label>
+ </div>
+ <div class="flags">
+ <label><input type="checkbox" id="leanEnabled">抽书扰动</label>
+ <label><input type="checkbox" id="allowFall">拨倒</label>
+ <label><input type="checkbox" id="chain">连锁</label>
+ </div>
+ <p class="leanTip">调节后，从下一次动作生效。点书可向左或向右拨，点斜书可扶正。关闭拨倒后，失去支撑的斜书仍受重力影响。</p>
+ <div class="leanFoot"><button id="leanReset">恢复默认</button><button id="leanDone" class="primary">收起</button></div>
+</section>
+<dialog id="options" aria-labelledby="optionsTitle">
+ <div class="bar"><h2 id="optionsTitle">小屋设置</h2><button id="close" class="mini" data-icon="close" title="关闭" aria-label="关闭设置"></button></div>
+ <div class="fields">
+ <label>自动提示<select id="delay"><option value="0">关闭</option><option value="5">静置 5 秒</option><option value="10">静置 10 秒</option></select></label>
+ <label>触碰音量<input aria-label="触碰音量" type="range" id="level" min="0" max="100" step="1" value="55"></label>
+ <label>减少动效<input type="checkbox" id="reduce"></label>
+ </div>
+ <button id="leanOpen" aria-controls="leanPanel"><span>书架物理</span><small id="leanSummary"></small><b>›</b></button>
+ <details id="info"><summary>操作与试玩记录</summary>
+ <p>直接拖动推书，点斜书扶正。点其他书可以拨动或换个摆法。长按约 0.18 秒拿起，也可以朝自己抽出，移到书缝后再往里推。</p>
+ <p>松手放上桌，拖到另一本封面上可叠放。推底层能挪动整摞，长按顶层能单独拿起。左上角的小屋可返回书房。</p>
+ <p>喜欢现在的样子就可以收好。作品留在当前标签页里。</p>
+ <p>只在本页记录匿名动作与时长。关闭页面前可以导出，数据不会上传。</p>
+ <button id="csv" class="pale"><i data-icon="down"></i>下载试玩 CSV</button>
+ </details>
+ <button id="resume" class="primary">回到书架</button>
+</dialog>
+<dialog id="exit" aria-labelledby="warning">
+ <h2 id="warning">这次调整还没收好</h2>
+ <p id="exitText">现在回书房会放弃这次调整。</p>
+ <div class="row"><button class="pale" id="discard">放弃调整</button><button id="stay" class="primary" autofocus>继续整理</button></div>
+</dialog>
+<script>/*JS*/</script>
+</body>
+</html>

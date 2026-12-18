@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1b40">
+<title>雪夜小站 · 冬日音乐盒</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M7.5 8.2a4.55 4.55 0 0 1 9-.67c.27 4.5-4.5 3.5-4.5 7.2M12 19H12.04" stroke-width="2.6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10 9 16 M4 10H15Q21 10 21 16Q21 21 14 21H12"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-.2 7M4 3v6h6"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M18 7l4 4-4 4m3-4h-3C8 9 2 12 2 15.5S9 21 16 19M12 14V3" /></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M4 17V6H2V4H12V6H10V17M10 10H20V17M17 10V6H20V10M2 17H22M6 8H8V11H6Z"/><circle cx="7" cy="19" r="2.3"/><circle cx="17" cy="19" r="2.3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l11 7-11 7zm14 0v14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1V23M2.5 6.5l19 11m0-11-19 11M9 3l3 3 3-3m0 18-3-3-3 3M3 10l4-1-1-4m12 14-1-4 4-1m0-4-4-1 1-4M6 19l1-4-4-1"/></symbol>
+</defs></svg>
+<main>
+<canvas id="night" aria-hidden="true"></canvas>
+<canvas id="game" tabindex="0" aria-label="小镇，可推移、提起或转动摆件。Tab 进入按钮，方向键移动，方括号键切换摆件。"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <div id="brand"><div class="eyebrow"><svg><use href="#i-star"/></svg>冬日音乐盒<span></span></div><h1>雪夜小站</h1></div>
+  <div class="actions">
+    <button id="view" title="切换俯视" aria-label="切换俯视"><svg><use href="#i-eye"/></svg></button>
+    <button id="sound" title="声音" aria-label="声音" aria-pressed="true"><svg><use href="#i-sound"/></svg></button>
+    <button id="help" title="怎么玩" aria-label="怎么玩"><svg><use href="#i-help"/></svg></button>
+  </div>
+</header>
+<div class="bottom" id="controls" hidden>
+  <div id="message" role="status"></div>
+  <div class="group" id="edit">
+    <button id="undo" title="撤销一步" aria-label="撤销一步"><svg><use href="#i-undo"/></svg></button>
+    <button id="reset" title="重新摆放" aria-label="重新摆放"><svg><use href="#i-reset"/></svg></button>
+    <button class="primary" id="depart"><svg><use href="#i-go"/></svg><span>发车</span></button>
+    <button id="ccw" title="向左转" aria-label="向左转"><svg class="reverse"><use href="#i-spin"/></svg></button>
+    <button id="cw" title="向右转" aria-label="向右转"><svg><use href="#i-spin"/></svg></button>
+  </div>
+  <div class="group" id="review" hidden>
+    <button id="again" class="wide">再摆摆</button>
+    <button id="replay" class="wide"><svg><use href="#i-go"/></svg>再开一圈</button>
+    <button id="save" class="primary"><svg><use href="#i-check"/></svg>收好</button>
+  </div>
+  <div class="group" id="watch" hidden><button class="wide" id="skip"><svg><use href="#i-skip"/></svg>跳过</button></div>
+</div>
+<div id="load"><svg><use href="#i-star"/></svg><span>正在给音乐盒上弦…</span></div>
+<dialog id="guide" aria-labelledby="how">
+  <div class="eyebrow"><svg><use href="#i-star"/></svg>冬日音乐盒</div><h2 id="how">让小火车跑一圈</h2>
+  <p>把占住铁轨的摆件挪开。只要列车能通过，小镇怎么摆都可以。</p>
+  <div class="tips">
+    <b>推移</b><span>拖动摆件，沿着雪地轻推。</span>
+    <b>拿起</b><span>按住片刻再拖，越过其他摆件。红圈表示放不下，松手会回原位。</span>
+    <b>转向</b><span>拨动摆件边缘，或选中后点下方的旋转按钮。</span>
+    <b>视角</b><span>拖动空白处绕着看，点眼睛切换俯视。</span>
+  </div>
+  <p class="minor">按 [ 或 ] 依次选择，方向键移动，Q / E 旋转，空格发车。<span id="storage-tip">收好的小镇保存在本标签页。</span></p>
+  <button id="close" class="primary">继续摆放</button>
+</dialog>
+</main>
+<script id="snow-level" type="application/json">null</script>
+<script>/*JS*/</script>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c6dfc8">
+<title>午后画桌 · 整理小屋</title>
+<style>/*CSS*/</style>
+</head>
+<body data-phase="edit">
+<main>
+ <canvas id="canvas" aria-label="午后画桌，拖动笔身，拨动笔端，长按提起"></canvas>
+ <div class="wash"></div>
+ <svg id="traces" aria-hidden="true"></svg>
+ <div id="spark" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+ <header>
+  <div class="leading">
+   <button id="home" data-icon="home" aria-label="回到画室" title="回到画室"></button>
+   <div id="chapter" aria-label="画室第二景，午后画桌"><span>02</span><b>午后画桌</b></div>
+  </div>
+  <nav aria-label="画桌工具">
+   <button id="bookmark" title="保存进度" aria-label="保存进度" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/><path d="M9.5 9.5h5M12 7v5"/></svg></button>
+   <button id="hint" data-icon="bulb" title="轻轻提示" aria-label="轻轻提示"></button>
+   <button id="mute" title="静音" aria-label="静音"></button>
+   <button id="settings" data-icon="tune" title="设置" aria-label="设置"></button>
+  </nav>
+ </header>
+ <section id="caption" hidden>
+  <div class="pin"></div>
+  <small id="overline"></small>
+  <h1 id="title"></h1>
+  <div class="stamp" data-icon="paw"></div>
+ </section>
+ <div id="tray" hidden role="group" aria-label="暂存区，按颜色拾回"><strong>暂存 · 点笔拾回</strong><div id="returns"></div></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="carry" role="status" hidden></div>
+ <div id="pending" role="status" hidden></div>
+ <footer>
+  <div id="saveWarning" hidden><button id="retrySave">仅本页保留，刷新会丢失 · 重试保存</button></div>
+  <div class="dock">
+   <div id="edits">
+    <button id="undo" data-icon="back" title="撤销" aria-label="撤销" disabled></button><em></em>
+    <button id="reset" data-icon="reset" title="重新整理" aria-label="重新整理" disabled></button>
+   </div>
+   <div id="actions">
+    <button id="watch" class="paper" hidden><i data-icon="glint"></i>欣赏</button>
+    <button id="skip" class="paper" hidden>跳过<i data-icon="skip"></i></button>
+    <button id="replay" class="paper" hidden><i data-icon="replay"></i>重播</button>
+    <button id="again" class="paper" hidden><i data-icon="hand"></i>再摆摆</button>
+    <button id="save" class="primary" hidden><i data-icon="check"></i>收好</button>
+    <button id="recover" class="paper" hidden>找回旧作</button>
+    <button id="finished" class="paper" hidden>看已收好的作品</button>
+    <button id="open" class="primary" hidden><i data-icon="pens"></i><span>整理画桌</span></button>
+   </div>
+  </div>
+  <div id="progress" hidden><span></span></div>
+ </footer>
+ <div id="error" hidden role="alert">无法打开画桌，请使用支持 WebGL 2 的浏览器。</div>
+</main>
+<dialog id="options" aria-labelledby="opts">
+ <div class="bar"><h2 id="opts">画室设置</h2><button id="close" data-icon="close" title="关闭" aria-label="关闭设置"></button></div>
+ <div class="row"><b>看画桌</b><div class="switch" role="group" aria-label="相机俯角"><button data-angle="45">45°</button><button data-angle="69">69°</button><button data-angle="90">俯视</button></div></div>
+ <label class="row">自动提示<select id="delay"><option value="0">关闭</option><option value="5">静置 5 秒</option><option value="10">静置 10 秒</option></select></label>
+ <label class="row">触碰音量<input id="level" type="range" min="0" max="100" step="1" value="55"></label>
+ <label class="row">减少动效<input type="checkbox" id="reduce"></label>
+ <label class="row">提起时辅助对齐<input type="checkbox" id="align" checked></label>
+ <details id="feel"><summary>调节画笔手感</summary>
+  <label class="row">被动偏转<input type="checkbox" id="passive"></label>
+  <div class="switch" id="tabs"></div>
+  <div id="ranges"></div>
+  <p id="tip"></p>
+  <div class="files"><button id="defaults">恢复默认</button><button id="upload"><i data-icon="up"></i>导入</button><button id="download"><i data-icon="down"></i>导出</button></div>
+  <input id="import" type="file" hidden accept=".json,application/json">
+  <p id="tuneNote" role="status"></p>
+ </details>
+ <details id="info"><summary>玩法和试玩记录</summary>
+  <p>腾空画纸，把五支笔摆成一组，或分成三支和两支。每组笔尖朝同一边，端头对齐，空隙匀称。可以并排，也可以像扇子一样均匀展开。两组的方向可以不同。</p>
+  <p>拖笔身推移，抓笔尖或橡皮向侧面拨动。长按提起，靠近同向的邻笔可以辅助对齐。滑落后点暂存区拾回。收好时整支笔都要在桌面内。</p>
+  <p>随时欣赏自己的摆法，回来还能撤销。书签可以保存进度。只有点「收好」才会替换上次的作品。草稿和作品在当前标签页刷新后可以找回。</p>
+  <p>旧作还没摆齐时，可以从书签继续。已有其他草稿时，回画室点「找回旧作」打开副本。</p>
+  <p>试玩记录仅在本页保留，关闭或刷新前可导出匿名操作和时长。</p>
+  <button id="csv"><i data-icon="down"></i>下载试玩 CSV</button>
+ </details>
+ <button id="resume" class="primary">回到画桌</button>
+</dialog>
+<dialog id="exit" aria-labelledby="warning">
+ <h2 id="warning">这次的摆法还没保存</h2><p id="exitText"></p>
+ <div class="row"><button id="discard">放弃调整</button><button id="stay" class="primary" autofocus>继续整理</button></div>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle">
+ <h2 id="replaceTitle">画室里还有一份草稿</h2><p id="replaceText"></p>
+ <form method="dialog" class="row">
+  <button id="cancelReplace" value="no" autofocus>保留草稿</button>
+  <button id="acceptReplace" class="primary" value="yes">替换书签</button>
+ </form>
+</dialog>
+<script>/*JS*/</script>
+</body></html>
