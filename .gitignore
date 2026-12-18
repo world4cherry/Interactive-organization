@@ -1,0 +1,25 @@
+# Local dependencies and generated files
+node_modules/
+/index.html
+/shelf.html
+/reading.html
+/arrange.html
+/drawing.html
+/studio.html
+/snow.html
+/snow-editor.html
+/aurora.html
+/evidence/
+/checks/
+/dist/
+/coverage/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
